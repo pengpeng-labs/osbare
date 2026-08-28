@@ -1,0 +1,15 @@
+[package]
+name = "osbare"
+version = "0.1.0"
+language = "0.4.0"
+default-target = "smoke"
+
+[targets.smoke]
+kind = "executable"
+root = "tests/smoke.pp"
+target = "x86_64-unknown-none"
+
+[targets.trap]
+kind = "executable"
+root = "tests/trap.pp"
+target = "x86_64-unknown-none"
