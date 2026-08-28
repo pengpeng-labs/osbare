@@ -6,9 +6,10 @@ osbare 是 ppos 的裸机平台组件，把 QEMU x86-64 的启动和设备机制
 oscore 使用的有界、版本化 ABI。它不负责内存分配、调度、文件系统、网络
 协议、终端策略、Shell 或 WebAssembly 执行。
 
-0.1.0 提供：
+0.1.1 提供：
 
 - Multiboot v1 启动和 x86-64 long mode 切换；
+- 进入上层前完成确定性的 x87 与 SSE2 初始化；
 - 有界 memory-region、boot-module 和 command-line 快照；
 - UART 与 VGA raw text、halt 和 reboot；
 - GDT/IDT、规范化 exception frame 和 fail-stop trap；

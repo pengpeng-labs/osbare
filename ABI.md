@@ -50,3 +50,10 @@ zero when no frame is available and never partially copies an oversized frame.
 Entropy succeeds only when CPUID advertises RDRAND and every bounded sample
 completes. Partial output is zeroed on sampling failure. RTC returns a validated
 UTC-like calendar snapshot; timezone and Unix-time conversion belong upstream.
+
+## x86-64 execution state
+
+Before calling upper-layer code, `entry64` clears CR0.EM and CR0.TS, sets
+CR0.MP, sets CR4.OSFXSR and CR4.OSXMMEXCPT, initializes x87, and sets MXCSR to
+`0x1F80`. Native components may use baseline x86-64 SSE2 without inheriting
+firmware floating-point state.

@@ -7,9 +7,10 @@ boot and device mechanisms into a bounded, versioned ABI for oscore. It does
 not own allocation, scheduling, filesystems, network protocols, terminal
 policy, shells or WebAssembly execution.
 
-Version 0.1.0 provides:
+Version 0.1.1 provides:
 
 - Multiboot v1 bootstrap and the x86-64 long-mode transition;
+- deterministic x87 and SSE2 initialization before upper-layer entry;
 - bounded memory-region, boot-module and command-line snapshots;
 - raw UART and VGA text output, halt and reboot;
 - GDT/IDT setup, normalized exception frames and fail-stop traps;

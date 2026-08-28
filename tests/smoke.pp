@@ -9,6 +9,7 @@ static packet_frame: [64]u8;
 static packet_receive_buffer: [2048]u8;
 
 extern fn osbare_test_vga_prefix() -> int;
+extern fn osbare_test_fpu_state() -> int;
 
 fn fail(message: str) {
     osbare_write("OSBARE FAIL ");
@@ -215,6 +216,8 @@ fn osbare_main(boot_info: *OsBareBootInfo) {
     osbare_write("OSBARE 0.1\n");
     if (osbare_test_vga_prefix() != 0) { fail("vga"); }
     osbare_write("OSBARE VGA PASS\n");
+    if (osbare_test_fpu_state() != 0) { fail("fpu-state"); }
+    osbare_write("OSBARE FPU PASS\n");
     check_boot(boot_info);
     check_rtc_entropy();
     check_block();

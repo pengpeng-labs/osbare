@@ -69,6 +69,17 @@ entry64:
     mov %edi, %r14d
     mov %esi, %r15d
 
+    /* Publish deterministic x86-64 floating-point state to upper layers. */
+    mov %cr0, %rax
+    and $~0xC, %rax
+    or $0x2, %rax
+    mov %rax, %cr0
+    mov %cr4, %rax
+    or $0x600, %rax
+    mov %rax, %cr4
+    fninit
+    ldmxcsr initial_mxcsr(%rip)
+
     xor %eax, %eax
     mov %ax, %ss
     mov %ax, %ds
@@ -155,6 +166,10 @@ IRQ_STUB osbare_irq_timer_stub, osbare_timer_irq
 IRQ_STUB osbare_irq_keyboard_stub, osbare_keyboard_irq
 
 .section .rodata
+.align 4
+initial_mxcsr:
+    .long 0x1F80
+
 .align 8
 .global osbare_exception_stubs
 osbare_exception_stubs:
@@ -182,4 +197,3 @@ stack_bottom:
 stack_top:
 
 .section .note.GNU-stack,"",@progbits
-

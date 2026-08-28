@@ -46,3 +46,10 @@ packet port 是一个 polling e1000 设备。调用方 DMA arena 必须保持映
 只有 CPUID 声明 RDRAND 且每次有界采样成功时 entropy 才成功；中途失败会清零
 部分输出。RTC 返回经过验证的 UTC-like calendar snapshot；timezone 与 Unix
 时间转换属于上层。
+
+## x86-64 执行状态
+
+调用上层代码前，`entry64` 会清除 CR0.EM 与 CR0.TS，设置 CR0.MP、
+CR4.OSFXSR 和 CR4.OSXMMEXCPT，初始化 x87，并将 MXCSR 设置为 `0x1F80`。
+native component 因此可以使用 x86-64 基线要求的 SSE2，而不继承固件遗留的
+浮点状态。
