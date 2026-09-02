@@ -30,6 +30,15 @@ SECTIONS {
         *(COMMON)
     } :data
 
-    __kernel_end = ALIGN(0x1000);
-}
+    /*
+     * The ELF64 kernel is embedded as a flat binary in the outer Multiboot
+     * image. A trailing loadable byte makes objcopy materialize the NOLOAD
+     * BSS address range, so boot modules are placed after runtime memory.
+     */
+    . = ALIGN(0x1000);
+    .image_end : {
+        BYTE(0)
+    } :data
 
+    __kernel_end = .;
+}

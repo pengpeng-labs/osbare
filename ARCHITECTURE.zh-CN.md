@@ -56,3 +56,6 @@ pplc/pptc 生成 pplang relocatable object。osbare 的两阶段 test image 只�
 独立验证组件。后续 ppos 仓库负责组件选择、最终 linker graph、release profile
 和 image packaging。
 
+发布的 x86-64 linker script 会在对齐后的 NOLOAD BSS 之后放置一个可加载尾
+字节，使外层 Multiboot payload 覆盖直到 `__kernel_end` 的完整运行区。这样
+bootloader 不能把 initrd 放到启动栈、固定平台状态或上层 BSS 之上。

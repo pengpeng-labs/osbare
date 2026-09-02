@@ -20,5 +20,12 @@ if printf '%s\n%s\n' "${inner_segments}" "${outer_segments}" \
     exit 1
 fi
 
-echo "OSBARE ELF PASS"
+if ! printf '%s\n' "${inner_segments}" | awk '
+    $1 == "LOAD" { count += 1; if ($5 != $6) bad = 1 }
+    END { exit !(count > 0 && bad == 0) }
+'; then
+    echo "inner kernel LOAD file size does not cover runtime memory" >&2
+    exit 1
+fi
 
+echo "OSBARE ELF PASS"

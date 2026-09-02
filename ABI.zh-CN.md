@@ -9,6 +9,9 @@ native component artifact 由 `entry64.o`、`boot32.o` 和 `libosbare.a`
 组成。oscore 提供 `osbare_main`，ppos 使用发布的 linker script 完成最终 image
 composition。
 
+linker script 要求扁平内层 payload 覆盖直到 `__kernel_end` 的完整内核运行
+区。最终镜像打包器必须保留该尾部；删除它可能让 Multiboot module 覆盖 BSS。
+
 ## 通用规则
 
 - 整数使用显式宽度，pplang 边界中的 pointer 表示为 `u64`。

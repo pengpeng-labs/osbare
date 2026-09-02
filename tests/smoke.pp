@@ -7,9 +7,11 @@ static packet_dma_arena: [35000]u8;
 static packet_mac: [6]u8;
 static packet_frame: [64]u8;
 static packet_receive_buffer: [2048]u8;
+static boot_bss_guard: [1048576]u8;
 
 extern fn osbare_test_vga_prefix() -> int;
 extern fn osbare_test_fpu_state() -> int;
+extern fn osbare_test_kernel_end() -> u64;
 
 fn fail(message: str) {
     osbare_write("OSBARE FAIL ");
@@ -51,7 +53,30 @@ fn check_boot(boot_info: *OsBareBootInfo) {
     if (!usable) { fail("usable-memory"); }
     if (boot_info.boot_module_count != (1 as u64)) { fail("boot-module-count"); }
     let modules: *OsBareBootModule = osbare_boot_modules(boot_info);
-    if (modules[0].end <= modules[0].start) { fail("boot-module-range"); }
+    if (modules[0].end - modules[0].start != (5 * 1024 * 1024) as u64
+        || modules[0].start < osbare_test_kernel_end()) {
+        fail("boot-module-range");
+    }
+    let module: *u8 = modules[0].start as *u8;
+    let module_prefix: str = "osbare-large-module-v1";
+    index = 0;
+    while (index < len(module_prefix) as int) {
+        if (module[index] != module_prefix[index]) { fail("boot-module-prefix"); }
+        index = index + 1;
+    }
+    let module_suffix: str = "OSBARE_MODULE_END";
+    index = 0;
+    while (index < len(module_suffix) as int) {
+        if (module[(5 * 1024 * 1024) - len(module_suffix) as int + index]
+            != module_suffix[index]) { fail("boot-module-suffix"); }
+        index = index + 1;
+    }
+    if (boot_bss_guard[0] != (0 as u8)
+        || boot_bss_guard[524287] != (0 as u8)
+        || boot_bss_guard[1048575] != (0 as u8)) { fail("boot-bss-zero"); }
+    boot_bss_guard[0] = 1 as u8;
+    boot_bss_guard[1048575] = 1 as u8;
+    osbare_write("OSBARE MODULE ISOLATION PASS\n");
     if (boot_info.command_line == (0 as u64)
         || boot_info.command_line_length == (0 as u64)) {
         fail("command-line");

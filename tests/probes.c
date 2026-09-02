@@ -1,5 +1,11 @@
 #include <stdint.h>
 
+extern const unsigned char __kernel_end[];
+
+uint64_t osbare_test_kernel_end(void) {
+    return (uint64_t)(uintptr_t)__kernel_end;
+}
+
 int32_t osbare_test_vga_prefix(void) {
     static const char expected[] = "OSBARE 0.1";
     const volatile uint16_t *vga = (const volatile uint16_t *)(uintptr_t)0xB8000u;

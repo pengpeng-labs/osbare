@@ -2,6 +2,12 @@
 
 [Simplified Chinese](CHANGELOG.zh-CN.md)
 
+## 0.1.2
+
+- Materialized the inner-kernel BSS range in the outer Multiboot image.
+- Prevented large initrd modules from overlapping the entry stack and boot data.
+- Added ELF and QEMU regressions with a 1 MiB BSS guard and 5 MiB module.
+
 ## 0.1.1
 
 - Defined deterministic x87 and SSE2 state before upper-layer entry.

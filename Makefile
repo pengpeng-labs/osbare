@@ -74,7 +74,9 @@ $(BUILD)/test-disk.img: | $(BUILD)
 	dd if=/dev/zero of=$@ bs=1048576 count=1 status=none
 
 $(BUILD)/test-initrd.bin: | $(BUILD)
-	printf 'osbare-module-v1' >$@
+	dd if=/dev/zero of=$@ bs=1048576 count=5 status=none
+	printf 'osbare-large-module-v1' | dd of=$@ conv=notrunc status=none
+	printf 'OSBARE_MODULE_END' | dd of=$@ bs=1 seek=5242863 conv=notrunc status=none
 
 test-elf: $(BUILD)/smoke-kernel.elf64 $(BUILD)/osbare-smoke.elf
 	READELF=$(READELF) sh tests/check-elf.sh $^

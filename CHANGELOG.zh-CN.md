@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md)
 
+## 0.1.2
+
+- 在外层 Multiboot 镜像中实体化内层内核 BSS 地址范围。
+- 防止大型 initrd module 与启动栈及 boot data 重叠。
+- 增加 1 MiB BSS guard 与 5 MiB module 的 ELF/QEMU 回归。
+
 ## 0.1.1
 
 - 明确进入上层前的确定性 x87 与 SSE2 状态。

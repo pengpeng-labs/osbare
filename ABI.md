@@ -9,6 +9,10 @@ The native component artifact is `entry64.o`, `boot32.o` and
 `libosbare.a`. oscore supplies `osbare_main`; ppos supplies final image
 composition using the published linker scripts.
 
+The linker scripts require the flat inner payload to cover the complete kernel
+runtime range through `__kernel_end`. Final image packagers must preserve this
+tail; stripping it can make Multiboot modules overlap BSS.
+
 ## General rules
 
 - Integers have explicit widths and pointers are represented as `u64` at the

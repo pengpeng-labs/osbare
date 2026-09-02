@@ -66,3 +66,7 @@ exists only to verify the component independently. The ppos repository later
 owns component selection, the final linker graph, release profiles and image
 packaging.
 
+The published x86-64 linker script ends the flat inner image with a loadable
+byte after the aligned NOLOAD BSS. This makes the outer Multiboot payload cover
+the complete runtime range through `__kernel_end`; a bootloader cannot place an
+initrd over the entry stack, fixed platform state, or upper-layer BSS.
