@@ -32,7 +32,8 @@ views valid for the image lifetime. Truncation is explicit in `flags`.
 ## Console and events
 
 Console output is synchronous raw output. `osbare_interrupt_wait` enables
-interrupts only across one halt. `keyboard_poll` returns one physical PS/2
+interrupts, halts until an interrupt, and returns with interrupts enabled so
+upper-layer work can continue receiving IRQs. `keyboard_poll` returns one physical PS/2
 event: scan code, press/release and extended-prefix state. It does not perform
 key mapping or text composition.
 

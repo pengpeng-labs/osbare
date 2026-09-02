@@ -7,7 +7,7 @@ boot and device mechanisms into a bounded, versioned ABI for oscore. It does
 not own allocation, scheduling, filesystems, network protocols, terminal
 policy, shells or WebAssembly execution.
 
-Version 0.1.2 provides:
+Version 0.1.3 provides:
 
 - Multiboot v1 bootstrap and the x86-64 long-mode transition;
 - deterministic x87 and SSE2 initialization before upper-layer entry;
@@ -16,7 +16,7 @@ Version 0.1.2 provides:
 - raw UART and VGA text output, halt and reboot;
 - GDT/IDT setup, normalized exception frames and fail-stop traps;
 - legacy PIC, PIT monotonic ticks and PS/2 physical key events;
-- a cooperative `sti; hlt; cli` interrupt-wait boundary;
+- a cooperative `sti; hlt` interrupt-wait boundary that returns with IRQs enabled;
 - CMOS RTC and fail-closed RDRAND entropy;
 - synchronous ATA PIO block access;
 - PCI discovery and an e1000 packet port with caller-owned DMA memory.

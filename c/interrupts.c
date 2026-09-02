@@ -120,7 +120,7 @@ int32_t osbare_interrupts_init(uint32_t frequency_hz) {
 }
 
 void osbare_interrupt_wait(void) {
-    __asm__ volatile("sti; hlt; cli" : : : "memory");
+    __asm__ volatile("sti; hlt" : : : "memory");
 }
 
 uint64_t osbare_clock_ticks(void) {
@@ -190,4 +190,3 @@ void osbare_unexpected_interrupt(void) {
     write_literal("OSBARE UNEXPECTED INTERRUPT\n");
     osbare_halt();
 }
-

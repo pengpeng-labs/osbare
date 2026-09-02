@@ -2,6 +2,11 @@
 
 [Simplified Chinese](CHANGELOG.zh-CN.md)
 
+## 0.1.3
+
+- Kept interrupts enabled after `osbare_interrupt_wait` returns.
+- Added a QEMU regression proving PIT IRQ delivery continues during upper-layer work.
+
 ## 0.1.2
 
 - Materialized the inner-kernel BSS range in the outer Multiboot image.

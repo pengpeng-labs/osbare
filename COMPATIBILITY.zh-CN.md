@@ -2,7 +2,7 @@
 
 [English](COMPATIBILITY.md)
 
-osbare 0.1.2 支持通过 Multiboot v1 进入的 QEMU `x86_64` machine。发布测试
+osbare 0.1.3 支持通过 Multiboot v1 进入的 QEMU `x86_64` machine。发布测试
 使用 legacy 8259 PIC、8254 PIT、PS/2 keyboard、16550-compatible COM1、VGA
 text memory、CMOS RTC、IDE/ATA PIO 和 Intel 82540EM/e1000 模拟设备。
 

@@ -29,8 +29,9 @@ array、module array 与 name 都是 osbare 持有的只读 view，在 image 生
 
 ## Console 与 event
 
-console 是同步 raw output。`osbare_interrupt_wait` 只在一次 halt 周期内开启
-中断。`keyboard_poll` 返回一个物理 PS/2 event：scan code、press/release 和
+console 是同步 raw output。`osbare_interrupt_wait` 开启中断并 halt 到下一次
+中断，返回后仍保持中断开启，使上层工作期间可以继续接收 IRQ。`keyboard_poll`
+返回一个物理 PS/2 event：scan code、press/release 和
 extended prefix；不负责 keymap 或文字组合。
 
 ## Block

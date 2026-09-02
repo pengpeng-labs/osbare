@@ -221,6 +221,14 @@ fn check_events() {
         osbare_interrupt_wait();
     }
     osbare_write("OSBARE TIMER PASS\n");
+    let resumed: u64 = osbare_clock_ticks();
+    osbare_interrupt_wait();
+    let spin: int = 0;
+    while (osbare_clock_ticks() == resumed && spin < 100000000) {
+        spin = spin + 1;
+    }
+    if (osbare_clock_ticks() == resumed) { fail("wait-interrupt-state"); }
+    osbare_write("OSBARE WAIT INTERRUPT STATE PASS\n");
     check_packet_receive();
     osbare_write("OSBARE WAIT KEYBOARD\n");
     let event: OsBareKeyEvent;

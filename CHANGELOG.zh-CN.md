@@ -2,6 +2,11 @@
 
 [English](CHANGELOG.md)
 
+## 0.1.3
+
+- `osbare_interrupt_wait` 返回后保持中断开启。
+- 增加 QEMU 回归，证明上层工作期间 PIT IRQ 仍持续投递。
+
 ## 0.1.2
 
 - 在外层 Multiboot 镜像中实体化内层内核 BSS 地址范围。
